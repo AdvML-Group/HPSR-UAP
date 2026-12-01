@@ -1,0 +1,17 @@
+# HPSR-UAP dependencies
+#
+# NOTE on torch / torchvision: these versions must match your CUDA driver.
+# torch 1.11.0 ships with CUDA 11.3 / 11.5 wheels, which may not run on newer
+# GPUs (e.g. RTX 4090 / Ada Lovelace, sm_89). If your GPU is unsupported,
+# install a newer torch (2.x) matched to your CUDA version from
+#   https://pytorch.org/get-started/locally/
+# together with the matching torchvision.
+
+torch==1.11.0
+torchvision==0.12.0
+numpy==1.24.3
+opencv-python==4.11.0.86
+noise==1.2.2
+scikit-image==0.21.0
+imageio==2.35.1
+tqdm==4.67.1
