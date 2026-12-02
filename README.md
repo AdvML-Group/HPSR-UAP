@@ -250,7 +250,8 @@ This repository contains the **HPSR-UAP (w/PSP)** implementation, PSP-UAP single
 
 ## Acknowledgments
 
-We acknowledge the data-free UAP research and implementations of [GD-UAP](https://github.com/val-iisc/GD-UAP), [TRM-UAP](https://github.com/RandolphCarter0/TRMUAP), and [PSP-UAP](https://github.com/ChanhuiLee1111/PSP-UAP) that underpin the comparisons and integrations in this work.
+We acknowledge the data-free UAP research and implementations of [GD-UAP](https://github.com/val-iisc/GD-UAP), [TRM-UAP](https://github.com/RandolphCarter0/TRMUAP), and [PSP-UAP](https://github.com/ChanhuiLee1111/PSP-UAP), which provide a valuable foundation for the comparisons and integrations in this work.
+We sincerely thank the authors for sharing their code.
 
 ## Citation
 
