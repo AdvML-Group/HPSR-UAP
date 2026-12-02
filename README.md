@@ -239,13 +239,6 @@ This repository contains the **HPSR-UAP (w/PSP)** implementation, PSP-UAP single
 
   Run `python main_HPSR.py --help` for the complete CLI. The HPSR training example explicitly overrides several defaults to match the selected backbone.
 
-- Reproducibility notes
-
-  - **Random state.** The data loader resets Python, NumPy, and Torch RNGs using its default seed of 126. cuDNN deterministic mode is enabled and benchmarking is disabled. Account for this behavior when designing multi-seed experiments.
-  - **Input transformations.** The hybrid branch currently applies transformations inside `_build_semantic_samples`. The `--input_transform` switch controls transformations in the single-prior branch. A hybrid transformation ablation requires changing that function.
-  - **Training length.** `max_iter = 10000` is defined in both optimization functions in `HPSR_UAP.py`. Adjust those definitions to change the iteration limit.
-  - **Memory use.** `--batch_size` controls validation memory. Synthetic training memory also depends on `--num_copies`, `--prior_batch`, model size, and curriculum growth. Record any changes to these settings with your results.
-
 - Repository structure
 
   ```text
@@ -273,12 +266,10 @@ We acknowledge the data-free UAP research and implementations of [GD-UAP](https:
 If this work contributes to your research, please cite the paper.
 
 ```bibtex
-@inproceedings{tan2026hpsruap,
-  title     = {Learning Data-Free Universal Adversarial Perturbation with Hybrid Priors and Gradient-Guided Sharpness Regularization},
-  author    = {Tan, Zhi and Cui, Jiazheng and Zhang, Wenwen and Liu, Yiran and Liu, Guodong and Ding, Chris and Ming, Di},
-  booktitle = {Advances in Neural Information Processing Systems},
-  year      = {2026},
-  url       = {https://nips.cc/virtual/2026/loc/sydney/poster/155385}
+@inproceedings{tanlearning,
+  title={Learning Data-free Universal Adversarial Perturbation with Hybrid Priors and Gradient-Guided Sharpness Regularization},
+  author={Tan, Zhi and Cui, Jiazheng and Zhang, Wenwen and Liu, Yiran and Liu, Guodong and Ding, Chris and Ming, Di},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems}
 }
 ```
 
@@ -286,4 +277,4 @@ If this work contributes to your research, please cite the paper.
 
 Zhi Tan: [tanzhi0815@stu.cqut.edu.cn](mailto:tanzhi0815@stu.cqut.edu.cn)
 
-Di Ming: [diming@cqut.edu.cn](mailto:diming@cqut.edu.cn)
+Di Ming (*Corresponding Author): [diming@cqut.edu.cn](mailto:diming@cqut.edu.cn)
