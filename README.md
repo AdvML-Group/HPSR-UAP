@@ -2,7 +2,7 @@
 
 [[Paper](https://nips.cc/virtual/2026/loc/sydney/poster/155385)] [[Supp](https://nips.cc/virtual/2026/loc/sydney/poster/155385)] [[Poster](https://nips.cc/virtual/2026/loc/sydney/poster/155385)] [[Video](https://nips.cc/virtual/2026/loc/sydney/poster/155385)]
 
-The official implementation of [**\[NeurIPS 2026\] "Learning Data-Free Universal Adversarial Perturbation with Hybrid Priors and Gradient-Guided Sharpness Regularization", Zhi Tan, Jiazheng Cui, Wenwen Zhang, Yiran Liu, Guodong Liu, Chris Ding, and Di Ming.**](https://nips.cc/virtual/2026/loc/sydney/poster/155385)
+The official implementation of [**\[NeurIPS 2026\] "Learning Data-Free Universal Adversarial Perturbation with Hybrid Priors and Gradient-Guided Sharpness Regularization", Zhi Tan, Jiazheng Cui, Wenwen Zhang, Yiran Liu, Guodong Liu, Chris Ding, and Di Ming*.**](https://nips.cc/virtual/2026/loc/sydney/poster/155385)
 
 ## Introduction
 
@@ -257,10 +257,13 @@ We acknowledge the data-free UAP research and implementations of [GD-UAP](https:
 If this work contributes to your research, please cite the paper.
 
 ```bibtex
-@inproceedings{tanlearning,
+@inproceedings{ZhiTan_NeurIPS26_HPSR_UAP,
   title={Learning Data-free Universal Adversarial Perturbation with Hybrid Priors and Gradient-Guided Sharpness Regularization},
   author={Tan, Zhi and Cui, Jiazheng and Zhang, Wenwen and Liu, Yiran and Liu, Guodong and Ding, Chris and Ming, Di},
-  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems}
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+  month = {December},
+  year = {2026},
+  pages = {}
 }
 ```
 
