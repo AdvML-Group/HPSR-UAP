@@ -2,17 +2,20 @@
 set -e
 
 # =========================
-# 基本配置
+# Basic configuration
 # =========================
 PYTHON=python
 SCRIPT=main_HPSR.py
-DATA_PATH="/mnt/experiment_data/tanzhi/PSP_UAP/data/Imagenet/val"
-TORCH_HUB_DIR="/mnt/experiment_data/tanzhi/TRMUAP-main/TorchHub"
-UAP_SAVE_DIR="/mnt/experiment_data/tanzhi/HPSR-UAP/result/final"
-OUTPUT_DIR="/mnt/experiment_data/tanzhi/HPSR-UAP/result"
+
+# ---- Paths (edit as needed) ----
+DATA_PATH="/path/to/imagenet/val"     # ImageNet validation folder
+TORCH_HUB_DIR="./TorchHub"            # cache dir for pretrained weights
+UAP_SAVE_DIR="./results/final"        # final UAP and evaluation logs
+OUTPUT_DIR="./results"                # intermediate artifacts (midstate, diverse_deltas)
+
 DEVICE="cuda:0"
-DIFF_METRIC="cosine"
-MODE="serial"
+DIFF_METRIC="cosine"                  # kl | cosine
+MODE="serial"                         # parallel | serial
 
 MODELS=(alexnet vgg16 vgg19 resnet152 googlenet)
 #MODELS=(resnet152)
@@ -20,12 +23,13 @@ MODELS=(alexnet vgg16 vgg19 resnet152 googlenet)
 PRIOR="hybrid"
 
 # =========================
-# 10个随机种子
+# Random seeds
 # =========================
 SEEDS=(126)
 #SEEDS=(0 1 100 123 126 234 555 666 999 1000 1234 2026 5000 6666 9999)
+
 # =========================
-# 每个模型对应参数（按顺序一一对应）
+# Per-model parameters (matched by index)
 # =========================
 P_RATE=(1.0 1.0 0.9 0.65 0.55)
 #P_RATE=(0.65)
@@ -33,28 +37,29 @@ P_RATE=(1.0 1.0 0.9 0.65 0.55)
 TEMPER=(1 5 5 3 5)
 #TEMPER=(5 5 3 5)
 #TEMPER=(3)
-NEIGHBOR_STEP=(0.01 0.01 0.01 0.005 0.01)
-#NEIGHBOR_STEP=(0.01 0.01 0.005 0.01)
-#NEIGHBOR_STEP=(0.005)
-ALPHA=(1 0.5 1 1 0.5)
-#ALPHA=(0.5 1 1 0.5)
-#ALPHA=(1)
-SHARPNESS=(0.5 4 4 4 0.5)
-#SHARPNESS=(4 4 4 0.5)
-#SHARPNESS=(4)
-echo "========== Multi-model 10 Seeds Training =========="
+GAMMA=(0.01 0.01 0.01 0.005 0.01)
+#GAMMA=(0.01 0.01 0.005 0.01)
+#GAMMA=(0.005)
+LAM=(1 0.5 1 1 0.5)
+#LAM=(0.5 1 1 0.5)
+#LAM=(1)
+ALPHA=(0.5 4 4 4 0.5)
+#ALPHA=(4 4 4 0.5)
+#ALPHA=(4)
+
+echo "========== Multi-model Training =========="
 
 # =========================
-# 主循环：模型 × 种子
+# Main loop: models x seeds
 # =========================
 for i in "${!MODELS[@]}"; do
 
     MODEL=${MODELS[$i]}
     P=${P_RATE[$i]}
     T=${TEMPER[$i]}
-    STEP=${NEIGHBOR_STEP[$i]}
+    G=${GAMMA[$i]}
+    L=${LAM[$i]}
     A=${ALPHA[$i]}
-    S=${SHARPNESS[$i]}
 
     echo "======================================"
     echo "Running Model: $MODEL"
@@ -67,9 +72,9 @@ for i in "${!MODELS[@]}"; do
         echo "Seed       : $SEED"
         echo "P_rate     : $P"
         echo "Temper     : $T"
-        echo "Neighbor   : $STEP"
+        echo "Gamma      : $G"
+        echo "Lam        : $L"
         echo "Alpha      : $A"
-        echo "Sharpness  : $S"
         echo "--------------------------------------"
 
         START_TIME=$(date +%s)
@@ -84,9 +89,9 @@ for i in "${!MODELS[@]}"; do
           --diff_metric $DIFF_METRIC \
           --mode $MODE \
           --prior $PRIOR \
-          --neighbor_step $STEP \
+          --gamma $G \
+          --lam $L \
           --alpha $A \
-          --sharpness $S \
           --p_active \
           --p_rate $P \
           --temper $T \

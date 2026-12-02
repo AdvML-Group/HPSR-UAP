@@ -96,7 +96,7 @@ def compute_prior_weights(
         ac_gauss_near=None,
         ac_jigsaw_near=None,
         ac_perlin_near=None,
-        sharpness=1,
+        alpha=1,
 ):
     """
     Compute dynamic weights for the three priors (gauss / jigsaw / perlin)
@@ -107,8 +107,8 @@ def compute_prior_weights(
             activation differences of the three priors (Tensor or float)
         ac_gauss_near, ac_jigsaw_near, ac_perlin_near:
             activation differences of the "near" branch (optional)
-        sharpness (int):
-            sharpness of the weight distribution; larger values favor
+        alpha (float):
+            prior-weighting exponent (paper alpha); larger values favor
             "medium-difficulty" priors
 
     Returns:
@@ -125,7 +125,7 @@ def compute_prior_weights(
         ac_list = torch.tensor([safe_item(d) for d in diffs], dtype=torch.float32)
         mean = ac_list.mean()
         norm_diff = (ac_list - mean).abs().clamp(min=1e-12)
-        score = (1.0 / norm_diff) ** sharpness
+        score = (1.0 / norm_diff) ** alpha
         weights_tensor = score / score.sum()
         return {name: weights_tensor[i].item() for i, name in enumerate(PRIOR_NAMES)}
 
@@ -305,7 +305,7 @@ def _hpsr_uap_hybrid(model, args, device):
 
         if gauss_batch is not None and jigsaw_batch is not None and perlin_batch is not None:
             deltas = delta.repeat(num_copies * gauss_batch.size(0), 1, 1, 1)
-            delta_near = delta - args.neighbor_step * prev_grad.sign()
+            delta_near = delta - args.gamma * prev_grad.sign()
             deltas_near = delta_near.repeat(num_copies * gauss_batch.size(0), 1, 1, 1)
 
             prior_batches = {'gauss': gauss_batch, 'jigsaw': jigsaw_batch, 'perlin': perlin_batch}
@@ -337,7 +337,7 @@ def _hpsr_uap_hybrid(model, args, device):
         weights, weights_near = compute_prior_weights(
             ac_vals['gauss'], ac_vals['jigsaw'], ac_vals['perlin'],
             ac_vals['gauss_near'], ac_vals['jigsaw_near'], ac_vals['perlin_near'],
-            sharpness=args.sharpness,
+            alpha=args.alpha,
         )
 
         model.zero_grad()
@@ -345,7 +345,7 @@ def _hpsr_uap_hybrid(model, args, device):
         loss_near = _weighted_sum(losses, weights_near, suffix='_near')
 
         # Combine the main loss with the neighborhood regularization term
-        loss_total = loss + args.alpha * torch.norm((loss - loss_near), 2)
+        loss_total = loss + args.lam * torch.norm((loss - loss_near), 2)
         print(f"loss_total = {loss_total.item():.6f}, loss = {loss.item():.6f}, loss_near = {loss_near.item():.6f}")
         loss_total.backward()
         prev_grad = delta.grad.clone().detach()

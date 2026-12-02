@@ -23,7 +23,7 @@ def main():
     parser.add_argument('--val_dataset_name', default='imagenet',choices=['imagenet'],
                         help='The dataset to be used as test')
 
-    parser.add_argument('--p_active', action="store_true",
+    parser.add_argument('--p_active', action="store_true", default=True,
                         help='maximize the positive activation the conv layer')
     parser.add_argument('--p_rate', default=0.65, type=float,
                         help='positive proportion of conv layer used')
@@ -51,7 +51,7 @@ def main():
                         help='training mode: parallel (build all priors at once) or serial (one prior at a time, lower memory)')
     parser.add_argument('--num_copies', default=10, type=int,
                         help='the number of semantic samples')
-    parser.add_argument('--re_weight', action="store_true",
+    parser.add_argument('--re_weight', action="store_true", default=True,
                         help='chose sample rewighting')
     parser.add_argument('--additional_cnn', action="store_true",
                         help='chose additional_cnn models')
@@ -94,12 +94,12 @@ def main():
                         help='the iterations which stop the increment of frequency(jigsaw)')
     parser.add_argument('--stage', default='First', choices=['First', 'Second','Third','Fourth','Fifth'], type=str,
                         help='the stage')
-    parser.add_argument('--neighbor_step', default=0.1, type=float,
-                        help='step size for updates along the neighboring perturbation')
+    parser.add_argument('--gamma', default=0.1, type=float,
+                        help='gradient-guided neighborhood step (paper gamma)')
+    parser.add_argument('--lam', default=1, type=float,
+                        help='regularization weight (paper lambda)')
     parser.add_argument('--alpha', default=1, type=float,
-                        help='weighting factor to balance the main loss and the regularization term')
-    parser.add_argument('--sharpness', default=1, type=float,
-                        help='hyperparameter controlling the sharpness of adaptive weight allocation among prior groups')
+                        help='prior-weighting exponent (paper alpha)')
 
     parser.add_argument('--torch_hub_dir', default='./TorchHub', type=str,
                         help='directory for torch hub pretrained weights')
@@ -140,7 +140,7 @@ def main():
                 args.uap_save_dir,
                 f"HPSR_UAP_{args.temper}_{args.angle}_{args.num_copies}_{args.surrogate_model}"
                 f"_dataset={args.val_dataset_name}_p_rate={args.p_rate}_seed={args.seed}"
-                f"_prior={args.prior}_{args.sharpness}_{args.alpha}_{args.input_transform}"
+                f"_prior={args.prior}_{args.alpha}_{args.lam}_{args.input_transform}"
                 f"_diff={args.diff_metric}_mode={args.mode}")
             logname = filename + ".txt"
             print("start:", filename)
