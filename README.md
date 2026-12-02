@@ -111,25 +111,19 @@ This repository contains the **HPSR-UAP (w/PSP)** implementation, PSP-UAP single
 
   Without `--uap_path`, the entrypoint crafts a perturbation, saves a NumPy array, and evaluates it on the default five-model target set. The default perturbation budget is `10/255`, and the default UAP learning rate is `0.1`. Each training branch allows up to 10,000 iterations, with stopping controlled by fooling-rate monitoring and `--patience_interval`.
 
-  **HPSR parameters from the paper**
+  **HPSR parameters**
 
-  The paper and CLI use different parameter names. In Appendix C.2, the prior-weighting exponent $\alpha$ maps to `--alpha`, the neighborhood step $\gamma$ maps to `--gamma`, and the regularization weight $\lambda$ maps to `--lam`.
+  The paper and CLI use different parameter names. In Appendix C.2, the prior-weighting exponent $\alpha$ maps to `--alpha`, the neighborhood step $\gamma$ maps to `--gamma`, and the regularization weight $\lambda$ maps to `--lam`. The table lists the values configured in `run_all.sh`.
 
   | Surrogate | `--alpha` | `--gamma` | `--lam` |
   | --- | ---: | ---: | ---: |
   | `alexnet` | 0.5 | 0.01 | 1.0 |
   | `vgg16` | 4.0 | 0.01 | 0.5 |
   | `vgg19` | 4.0 | 0.01 | 1.0 |
-  | `resnet152` | 0.5 | 0.005 | 2.0 |
+  | `resnet152` | 4.0 | 0.005 | 1.0 |
   | `googlenet` | 0.5 | 0.01 | 0.5 |
-  | `resnet50` | 0.5 | 0.01 | 0.5 |
-  | `densenet121` | 1.0 | 0.01 | 1.0 |
-  | `mobilenet_v3_large` | 3.0 | 0.01 | 1.0 |
-  | `inception_v3` | 0.5 | 0.01 | 1.0 |
-  | `efficientnet_b2` | 0.1 | 0.01 | 1.0 |
-  | `regnet_y_8gf` | 0.5 | 0.01 | 1.0 |
 
-  These values configure HPSR on top of PSP-UAP. PSP-specific controls such as `--p_rate` and `--temper` should also be set for the selected backbone. The included batch script supplies the following PSP controls.
+  These values configure HPSR on top of PSP-UAP. PSP-specific controls such as `--p_rate` and `--temper` are also set in `run_all.sh` for the selected backbone.
 
   | Surrogate | `--p_rate` | `--temper` |
   | --- | ---: | ---: |
