@@ -139,7 +139,7 @@ def compute_prior_weights(
     return weights, weights_near
 
 
-def save_diverse_deltas(diverse_deltas, model_name, iter_num, save_dir="results/diverse_deltas"):
+def save_diverse_deltas(diverse_deltas, model_name, prior, iter_num, save_dir="results/diverse_deltas"):
     os.makedirs(save_dir, exist_ok=True)
 
     delta_norm = diverse_deltas[0].clone()
@@ -150,10 +150,10 @@ def save_diverse_deltas(diverse_deltas, model_name, iter_num, save_dir="results/
         c_min, c_max = channel.min(), channel.max()
         delta_norm[c] = (channel - c_min) / (c_max - c_min + 1e-8)
 
-    save_path = os.path.join(save_dir, f"{model_name}_uap_{iter_num}.png")
+    save_path = os.path.join(save_dir, f"{model_name}_uap_{prior}_{iter_num}.png")
     save_image(delta_norm, save_path)
 
-    print(f"Saved {model_name}_uap_{iter_num}.png to {save_dir}")
+    print(f"Saved {model_name}_uap_{prior}_{iter_num}.png to {save_dir}")
 
 
 def apply_input_transform(semantic_delta, semantic_priors_kd, semantic_delta_near, args, random_batch, device):
@@ -368,7 +368,7 @@ def _hpsr_uap_hybrid(model, args, device):
             iter_since_last_fooling = 0
             print("Checkpoint saved")
             print("\nGetting latest fooling rate...")
-            save_diverse_deltas(deltas, args.surrogate_model, iter_num,
+            save_diverse_deltas(deltas, args.surrogate_model, args.prior, iter_num,
                                 save_dir=os.path.join(args.output_dir, 'diverse_deltas'))
             print("Diverse deltas saved")
             current_fooling_rate = get_fooling_rate(model, torch.clamp(delta, xi_min, xi_max), val_loader, device)
@@ -490,6 +490,8 @@ def _hpsr_uap_single_prior(model, args, device, prior):
         if iter_since_last_fooling > 400 or (sat_should_rescale and iter_since_last_fooling > 200):
             iter_since_last_fooling = 0
             print("\nGetting latest fooling rate...")
+            save_diverse_deltas(delta, args.surrogate_model, args.prior, iter_num,
+                                save_dir=os.path.join(args.output_dir, 'diverse_deltas'))
             current_fooling_rate = get_fooling_rate(model, torch.clamp(delta, xi_min, xi_max), val_loader, device)
             print(f"\nLatest fooling rate: {current_fooling_rate}")
 
