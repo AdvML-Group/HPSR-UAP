@@ -17,7 +17,7 @@ This repository contains the **HPSR-UAP (w/PSP)** implementation, PSP-UAP single
 ## Key Features
 
 - **Generate hybrid priors**
-  Sample inputs from priors such as Gaussian, Jigsaw, and Perlin using curriculum schedules.
+  Sample inputs from priors such as Gaussian, Jigsaw, Perlin, etc., using curriculum schedules.
 
 - **Adapt the prior weights**
   Measure prediction discrepancies between clean and perturbed prior groups and dynamically balance their contributions.
@@ -27,9 +27,6 @@ This repository contains the **HPSR-UAP (w/PSP)** implementation, PSP-UAP single
 
 - **Regularize local sharpness**
   Combine the weighted activation objective with a penalty on the current-to-neighbor loss discrepancy.
-
-- **Project the perturbation**
-  Enforce the prescribed $\ell_\infty$ bound after each optimization step.
 
 # Getting Start
 
