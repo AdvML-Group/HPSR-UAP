@@ -141,17 +141,17 @@ This repository contains the **HPSR-UAP (w/PSP)** implementation, PSP-UAP single
 
   **Batch experiments**
 
-  Edit the path variables at the top of `HPSR_ALL.sh` for your machine, including the dataset, Torch Hub cache, output directories, device, and the `DIFF_METRIC`/`MODE` switches. Then run the script from the repository root.
+  Edit the path variables at the top of `run_all.sh` for your machine, including the dataset, Torch Hub cache, output directories, device, and the `DIFF_METRIC`/`MODE` switches. Then run the script from the repository root.
 
   ```bash
-  bash HPSR_ALL.sh
+  bash run_all.sh
   ```
 
   The active configuration runs **AlexNet, VGG16, VGG19, ResNet152, and GoogleNet with seed 126**. Update `MODELS`, `SEEDS`, and the corresponding parameter arrays to change the sweep.
 
   **The included ResNet152 batch configuration differs from Appendix C.2.** The script currently uses `--alpha 4 --lam 1`. The paper specifies `--alpha 0.5 --lam 2`, with `--gamma 0.005` in both configurations. For paper-aligned experiments, update the ResNet152 entries in the `ALPHA` and `LAM` arrays.
 
-  Use a separate output directory for each model, seed, and configuration. Several intermediate filenames omit the seed, and the final filename omits settings such as `--epsilon` and `--gamma`.
+  `run_all.sh` writes each model-seed run into its own `<model>_seed<seed>` subdirectory under the configured output directories, so runs do not overwrite each other. When invoking `main_HPSR.py` directly, use a separate output directory per model, seed, and configuration — several intermediate filenames omit the seed, and the final filename omits settings such as `--epsilon` and `--gamma`.
 
   **Single-prior experiments**
 
@@ -257,13 +257,12 @@ This repository contains the **HPSR-UAP (w/PSP)** implementation, PSP-UAP single
   ├── functions.py             Data loading, model preparation, and preprocessing
   ├── semantic_aug.py          Cropping, rotation, scaling, and block shuffling
   ├── strategy.py              Hybrid-prior curriculum schedules
-  ├── HPSR_ALL.sh              Multi-model experiment launcher
-  ├── HPSR_README.md           Historical experiment commands
+  ├── run_all.sh               Multi-model experiment launcher
   └── assets/
       └── hpsr_overview.png    Framework figure from the paper
   ```
 
-  `HPSR_README.md` includes historical commands for a broader collection of experiments. The commands in this README use the entrypoint available in this checkout.
+  The commands in this README use the entrypoint available in this checkout.
 
 ## Acknowledgments
 
